@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotmr.dev/schemas/component-spec.schema.json",
+  "title": "Component Spec Metadata",
+  "description": "Optional frontmatter-style metadata extracted from component spec or manifest",
+  "type": "object",
+  "properties": {
+    "component_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interface_type": {
+      "type": "string",
+      "enum": ["function", "cli", "http", "module"]
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "required": { "type": "boolean" }
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "required": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

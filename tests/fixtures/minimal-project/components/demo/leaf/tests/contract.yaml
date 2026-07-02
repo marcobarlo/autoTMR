@@ -1,0 +1,7 @@
+component: demo/leaf
+cases:
+  - name: nominal
+    inputs:
+      input_name: "example"
+    expected_outputs:
+      output_name: true

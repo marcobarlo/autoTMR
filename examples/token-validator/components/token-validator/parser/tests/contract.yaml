@@ -1,0 +1,28 @@
+component: token-validator/parser
+cases:
+  - name: valid_token
+    description: AC-1 nominal three-part token
+    inputs:
+      token: "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyLTEifQ.sig"
+    expected_outputs:
+      valid: true
+      header:
+        alg: "HS256"
+      payload:
+        sub: "user-1"
+
+  - name: malformed_segments
+    description: EC-1 wrong segment count
+    inputs:
+      token: "only-one-segment"
+    expected_outputs:
+      valid: false
+      error: "malformed_token"
+
+  - name: invalid_base64
+    description: EC-2 invalid encoding
+    inputs:
+      token: "!!!.!!!.!!!"
+    expected_outputs:
+      valid: false
+      error: "invalid_encoding"

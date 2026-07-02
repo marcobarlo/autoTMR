@@ -1,0 +1,20 @@
+version: "1"
+defaults:
+  diversity_count: 2
+  fusion:
+    disagreement: fault
+    timeout_seconds: 10
+components:
+  demo/leaf:
+    diversity_count: 2
+    interface:
+      type: cli
+      output_format: json
+      invoke:
+        template: "components/demo/leaf/versions/{version}/run.sh"
+        args:
+          input_name: --input
+      inputs:
+        - input_name
+      outputs:
+        - output_name

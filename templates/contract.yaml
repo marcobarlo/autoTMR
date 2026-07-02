@@ -1,0 +1,30 @@
+# Contract Tests: {{COMPONENT_ID}}
+
+component: {{COMPONENT_ID}}
+
+# Portable I/O test vectors — language-agnostic.
+# Each version must produce expected_outputs for every case under nominal conditions.
+
+cases:
+  - name: nominal_case
+    description: Valid input produces expected output
+    inputs:
+      input_name: "example"
+    expected_outputs:
+      output_name: true
+
+  - name: edge_case_empty
+    description: Empty input handled per acceptance criteria
+    inputs:
+      input_name: ""
+    expected_outputs:
+      output_name: false
+      error: "empty_input"
+
+  - name: edge_case_invalid
+    description: Invalid input returns structured error
+    inputs:
+      input_name: null
+    expected_outputs:
+      output_name: false
+      error: "invalid_input"

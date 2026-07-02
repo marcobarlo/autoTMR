@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autotmr.dev/schemas/autotmr-manifest.schema.json",
+  "title": "autoTMR Manifest",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "defaults": {
+      "type": "object",
+      "properties": {
+        "diversity_count": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 3
+        },
+        "fusion": {
+          "type": "object",
+          "properties": {
+            "disagreement": {
+              "type": "string",
+              "enum": ["fault", "use_primary"]
+            },
+            "timeout_seconds": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "compare_fields": {
+              "oneOf": [
+                { "type": "null" },
+                {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              ]
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "diversity_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fusion": {
+            "type": "object",
+            "properties": {
+              "disagreement": {
+                "type": "string",
+                "enum": ["fault", "use_primary"]
+              },
+              "timeout_seconds": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "compare_fields": {
+                "oneOf": [
+                  { "type": "null" },
+                  {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  }
+                ]
+              }
+            },
+            "additionalProperties": true
+          },
+          "interface": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["function", "cli", "http", "module"]
+              },
+              "output_format": {
+                "type": "string",
+                "enum": ["json"]
+              },
+              "inputs": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "outputs": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "invoke": {
+                "type": "object",
+                "properties": {
+                  "template": { "type": "string" },
+                  "args": {
+                    "type": "object",
+                    "additionalProperties": { "type": "string" }
+                  }
+                },
+                "required": ["template"],
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

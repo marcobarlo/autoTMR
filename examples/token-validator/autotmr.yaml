@@ -1,0 +1,44 @@
+version: "1"
+defaults:
+  diversity_count: 3
+  fusion:
+    disagreement: fault
+    timeout_seconds: 30
+    compare_fields: null
+components:
+  token-validator/parser:
+    diversity_count: 3
+    fusion:
+      disagreement: fault
+    interface:
+      type: cli
+      output_format: json
+      inputs:
+        - token
+      outputs:
+        - header
+        - payload
+        - valid
+        - error
+      invoke:
+        template: "components/token-validator/parser/versions/{version}/run.sh"
+        args:
+          token: --token
+  token-validator/signature-checker:
+    diversity_count: 2
+    fusion:
+      disagreement: fault
+    interface:
+      type: cli
+      output_format: json
+      inputs:
+        - token
+        - secret
+      outputs:
+        - valid
+        - error
+      invoke:
+        template: "components/token-validator/signature-checker/versions/{version}/run.sh"
+        args:
+          token: --token
+          secret: --secret

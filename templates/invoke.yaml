@@ -1,0 +1,11 @@
+# Optional per-version invoke override for {{COMPONENT_ID}} / {{VERSION}}
+
+# Override command (list form). When omitted, manifest interface.invoke.template is used.
+# command: ["python3", "main.py"]
+
+# Map spec input names to CLI flags (merged with manifest args)
+# args:
+#   token: --token
+#   secret: --secret
+
+# output: stdout_json

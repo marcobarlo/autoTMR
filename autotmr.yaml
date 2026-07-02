@@ -1,0 +1,7 @@
+version: "1"
+defaults:
+  diversity_count: 3
+  fusion:
+    disagreement: fault
+    timeout_seconds: 30
+    compare_fields: null

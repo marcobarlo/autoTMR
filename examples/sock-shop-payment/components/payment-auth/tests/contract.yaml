@@ -1,0 +1,43 @@
+component: payment-auth
+cases:
+  - name: nominal_small
+    description: AC-1 typical order
+    inputs:
+      amount: 40
+    expected_outputs:
+      authorised: true
+
+  - name: nominal_high_cart
+    description: AC-2 high cart with shipping (102)
+    inputs:
+      amount: 102
+    expected_outputs:
+      authorised: true
+
+  - name: max_realistic_order
+    description: AC-3 maximum realistic Sock Shop order
+    inputs:
+      amount: 104.95
+    expected_outputs:
+      authorised: true
+
+  - name: above_realistic
+    description: EC-3 clearly above checkout range
+    inputs:
+      amount: 110
+    expected_outputs:
+      authorised: false
+
+  - name: zero_amount
+    description: EC-1 invalid zero
+    inputs:
+      amount: 0
+    expected_outputs:
+      error: "invalid_amount"
+
+  - name: negative_amount
+    description: EC-2 invalid negative
+    inputs:
+      amount: -1
+    expected_outputs:
+      error: "invalid_amount"

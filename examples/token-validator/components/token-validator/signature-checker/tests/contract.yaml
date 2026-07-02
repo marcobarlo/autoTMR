@@ -1,0 +1,27 @@
+component: token-validator/signature-checker
+cases:
+  - name: valid_signature
+    description: AC-1 correct HMAC
+    inputs:
+      token: "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyLTEifQ.validsig"
+      secret: "my-secret"
+    expected_outputs:
+      valid: true
+
+  - name: wrong_secret
+    description: EC-1 wrong key
+    inputs:
+      token: "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyLTEifQ.validsig"
+      secret: "wrong-secret"
+    expected_outputs:
+      valid: false
+      error: "invalid_signature"
+
+  - name: tampered_token
+    description: EC-2 modified payload
+    inputs:
+      token: "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0YW1wZXredifQ.validsig"
+      secret: "my-secret"
+    expected_outputs:
+      valid: false
+      error: "invalid_signature"
